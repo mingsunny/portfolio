@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>김민선 | Product Manager Portfolio</title>
+<meta name="description" content="커머스 사용자의 발견·탐색·전환 흐름을 설계해온 Product Manager 김민선의 포트폴리오">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --black:#111111;
+    --gray-900:#1a1a1a;
+    --gray-700:#4a4a4a;
+    --gray-500:#7a7a7a;
+    --gray-300:#d8d8d8;
+    --gray-100:#f4f4f4;
+    --white:#ffffff;
+    --accent:#111111;
+    --radius:10px;
+    --maxw:920px;
+  }
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', sans-serif;
+    color:var(--gray-900);
+    background:var(--white);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+
+  /* Nav */
+  header.nav{
+    position:sticky; top:0; z-index:100;
+    background:rgba(255,255,255,0.9);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--gray-100);
+  }
+  .nav-inner{
+    max-width:var(--maxw); margin:0 auto; padding:16px 24px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .nav-logo{font-weight:700; font-size:16px; letter-spacing:-0.02em;}
+  .nav-links{display:flex; gap:28px; list-style:none;}
+  .nav-links a{font-size:14px; color:var(--gray-700); font-weight:500; transition:color .15s;}
+  .nav-links a:hover{color:var(--black);}
+  .nav-toggle{display:none; background:none; border:none; font-size:22px; cursor:pointer;}
+
+  @media (max-width:640px){
+    .nav-links{
+      position:fixed; top:57px; left:0; right:0; background:var(--white);
+      flex-direction:column; gap:0; border-bottom:1px solid var(--gray-100);
+      max-height:0; overflow:hidden; transition:max-height .25s ease;
+    }
+    .nav-links.open{max-height:400px;}
+    .nav-links li{border-top:1px solid var(--gray-100);}
+    .nav-links a{display:block; padding:16px 24px;}
+    .nav-toggle{display:block;}
+  }
+
+  section{max-width:var(--maxw); margin:0 auto; padding:80px 24px;}
+  section.tight{padding-top:40px; padding-bottom:40px;}
+
+  /* Hero */
+  .hero{
+    padding:100px 24px 70px;
+    display:flex; align-items:center; gap:48px;
+  }
+  .hero-photo{
+    width:132px; height:132px; border-radius:50%;
+    background:var(--gray-100); flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+    font-size:13px; color:var(--gray-500); text-align:center;
+    border:1px solid var(--gray-300); overflow:hidden;
+  }
+  .hero-photo img{width:100%; height:100%; object-fit:cover;}
+  .eyebrow{
+    font-size:13px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--gray-500); margin-bottom:10px;
+  }
+  h1.hero-name{font-size:34px; font-weight:800; letter-spacing:-0.02em; margin-bottom:14px;}
+  .hero-name .en{font-size:16px; font-weight:500; color:var(--gray-500); margin-left:8px;}
+  .hero-intro{font-size:16px; color:var(--gray-700); max-width:560px;}
+  @media (max-width:640px){
+    .hero{flex-direction:column; align-items:flex-start; padding-top:56px; gap:24px;}
+    h1.hero-name{font-size:28px;}
+  }
+
+  .hero-links{display:flex; gap:10px; flex-wrap:wrap; margin-top:20px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:6px;
+    padding:9px 16px; border-radius:999px; font-size:13px; font-weight:600;
+    border:1px solid var(--gray-300); transition:all .15s;
+  }
+  .btn:hover{background:var(--black); color:var(--white); border-color:var(--black);}
+  .btn.primary{background:var(--black); color:var(--white); border-color:var(--black);}
+  .btn.primary:hover{background:var(--gray-900);}
+
+  h2.section-title{
+    font-size:22px; font-weight:800; letter-spacing:-0.02em; margin-bottom:36px;
+    display:flex; align-items:baseline; gap:10px;
+  }
+  h2.section-title .num{font-size:14px; color:var(--gray-300); font-weight:700;}
+
+  /* Experience timeline */
+  .exp-item{
+    display:grid; grid-template-columns:150px 1fr; gap:24px;
+    padding:24px 0; border-top:1px solid var(--gray-100);
+  }
+  .exp-item:first-of-type{border-top:none;}
+  .exp-period{font-size:13px; color:var(--gray-500); font-weight:500; padding-top:2px;}
+  .exp-company{font-size:17px; font-weight:700; margin-bottom:4px;}
+  .exp-role{font-size:14px; color:var(--gray-700); margin-bottom:10px;}
+  .exp-desc{font-size:14px; color:var(--gray-700);}
+  @media (max-width:640px){
+    .exp-item{grid-template-columns:1fr; gap:6px;}
+  }
+
+  /* Projects */
+  .company-block{margin-bottom:56px;}
+  .company-header{
+    display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:8px;
+    margin-bottom:18px; padding-bottom:12px; border-bottom:2px solid var(--black);
+  }
+  .company-header .cname{font-size:19px; font-weight:800;}
+  .company-header .cmeta{font-size:13px; color:var(--gray-500);}
+
+  details.project{
+    border:1px solid var(--gray-100); border-radius:var(--radius);
+    margin-bottom:12px; overflow:hidden; background:var(--white);
+  }
+  details.project[open]{border-color:var(--gray-300);}
+  details.project summary{
+    list-style:none; cursor:pointer; padding:18px 20px;
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+  }
+  details.project summary::-webkit-details-marker{display:none;}
+  .summary-left{flex:1; min-width:0;}
+  .proj-title{font-size:15px; font-weight:700; margin-bottom:6px;}
+  .proj-badges{display:flex; gap:6px; flex-wrap:wrap;}
+  .badge{
+    font-size:11.5px; font-weight:600; padding:3px 9px; border-radius:6px;
+    background:var(--gray-100); color:var(--gray-700); white-space:nowrap;
+  }
+  .badge.metric{background:#111; color:#fff;}
+  .chevron{
+    flex-shrink:0; width:22px; height:22px; border-radius:50%; border:1px solid var(--gray-300);
+    display:flex; align-items:center; justify-content:center; font-size:13px; color:var(--gray-500);
+    transition:transform .2s;
+  }
+  details.project[open] .chevron{transform:rotate(45deg);}
+  .proj-body{padding:0 20px 22px; font-size:13.5px; color:var(--gray-700);}
+  .proj-body .row{margin-bottom:12px;}
+  .proj-body .label{font-weight:700; color:var(--gray-900); font-size:12.5px; display:block; margin-bottom:3px;}
+
+  /* Skills */
+  .skill-grid{display:grid; grid-template-columns:1fr 1fr; gap:28px;}
+  @media (max-width:640px){.skill-grid{grid-template-columns:1fr;}}
+  .skill-cat-title{font-size:13px; font-weight:700; color:var(--gray-500); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:12px;}
+  .chip-wrap{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{
+    font-size:13px; font-weight:600; padding:7px 13px; border-radius:8px;
+    background:var(--gray-100); border:1px solid var(--gray-100);
+  }
+
+  /* Education & other */
+  .edu-item{padding:16px 0; border-top:1px solid var(--gray-100); display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;}
+  .edu-item:first-of-type{border-top:none;}
+  .edu-school{font-weight:700; font-size:15px;}
+  .edu-major{font-size:13.5px; color:var(--gray-700); margin-top:2px;}
+  .edu-period{font-size:13px; color:var(--gray-500); white-space:nowrap;}
+
+  .other-item{padding:18px 0; border-top:1px solid var(--gray-100);}
+  .other-item:first-of-type{border-top:none;}
+  .other-title{font-weight:700; font-size:15px; margin-bottom:4px;}
+  .other-desc{font-size:13.5px; color:var(--gray-700); margin-bottom:6px;}
+  .other-link{font-size:13px; font-weight:600; text-decoration:underline; text-underline-offset:3px;}
+
+  footer{
+    border-top:1px solid var(--gray-100); padding:48px 24px 60px; text-align:center;
+  }
+  footer .fname{font-weight:800; font-size:16px; margin-bottom:8px;}
+  footer .flinks{display:flex; gap:18px; justify-content:center; flex-wrap:wrap; margin-top:14px; font-size:13.5px;}
+  footer .flinks a{color:var(--gray-700); text-decoration:underline; text-underline-offset:3px;}
+  footer .fcopy{margin-top:24px; font-size:12px; color:var(--gray-500);}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#top">김민선</a>
+    <button class="nav-toggle" id="navToggle" aria-label="메뉴">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">소개</a></li>
+      <li><a href="#experience">경력</a></li>
+      <li><a href="#projects">프로젝트</a></li>
+      <li><a href="#skills">스킬</a></li>
+      <li><a href="#education">학력</a></li>
+      <li><a href="#contact">연락처</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-photo" id="heroPhoto">사진 추가 예정</div>
+  <div>
+    <div class="eyebrow">Product Manager</div>
+    <h1 class="hero-name">김민선<span class="en">MINSUN KIM</span></h1>
+    <p class="hero-intro">
+      커머스 사용자의 발견·탐색·전환 흐름을 설계해온 Product Manager입니다. 가설 설정부터 성과 분석까지
+      데이터 기반으로 프로덕트 전략을 수립하며, E2E 서비스 기획 경험을 바탕으로 꾸준히 성장해왔습니다.
+      커머스를 넘어 사람들의 삶에 실질적인 가치를 더하는 서비스를 만들어가고자 합니다.
+    </p>
+    <div class="hero-links">
+      <a class="btn primary" href="mailto:alstjsol8292@gmail.com">이메일 보내기</a>
+      <a class="btn" href="https://brunch.co.kr/@mingsunny" target="_blank" rel="noopener">브런치</a>
+      <a class="btn" href="https://ai-team3.vercel.app/" target="_blank" rel="noopener">CareerPT</a>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="tight">
+  <h2 class="section-title"><span class="num">01</span>소개</h2>
+  <p style="font-size:15px; color:var(--gray-700); max-width:680px;">
+    7년 6개월간 커머스 도메인에서 상품 탐색·상세·검색·배송 등 사용자 여정 전반의 서비스 기획을 담당했습니다.
+    KREAM, 무신사, 뷰웍스, LF를 거치며 서비스 기획, 전사 프로젝트 리딩, 전략 수립, 온라인 MD까지
+    다양한 관점에서 프로덕트를 다뤄왔고, 현재는 KAIST 정보경영 석사 과정에서 데이터와 AI를 프로덕트에
+    접목하는 방법을 연구하고 있습니다.
+  </p>
+</section>
+
+<section id="experience">
+  <h2 class="section-title"><span class="num">02</span>경력</h2>
+
+  <div class="exp-item">
+    <div class="exp-period">2025.06 ~ 재직중<br>(1년)</div>
+    <div>
+      <div class="exp-company">KREAM</div>
+      <div class="exp-role">User Product팀 · 서비스 기획</div>
+      <div class="exp-desc">상품목록, 상품상세, 구매후기 등 사용자 경험 관련 화면 및 정책 설계</div>
+    </div>
+  </div>
+
+  <div class="exp-item">
+    <div class="exp-period">2022.05 ~ 2025.06<br>(3년 1개월)</div>
+    <div>
+      <div class="exp-company">무신사</div>
+      <div class="exp-role">Search&amp;Finding팀 · Product Manager</div>
+      <div class="exp-desc">프로덕트 전략 수립 및 스쿼드 운영, 전사 프로젝트 리딩. 브랜드숍/플래그십, 무배당발, 상품목록, 상품상세, 전문관 담당 및 무신사 2.0 개편 프로젝트 참여</div>
+    </div>
+  </div>
+
+  <div class="exp-item">
+    <div class="exp-period">2021.01 ~ 2022.04<br>(1년 4개월)</div>
+    <div>
+      <div class="exp-company">뷰웍스</div>
+      <div class="exp-role">사업기획팀 &amp; PMO (겸임)</div>
+      <div class="exp-desc">의료기기 사업부 중장기 전략 수립 및 과제 관리</div>
+    </div>
+  </div>
+
+  <div class="exp-item">
+    <div class="exp-period">2019.01 ~ 2020.12<br>(2년)</div>
+    <div>
+      <div class="exp-company">LF</div>
+      <div class="exp-role">숙녀1사업부(Hazzys&amp;Darks) · 온라인바이어</div>
+      <div class="exp-desc">온라인 전용상품 기획 및 온라인 프로모션 진행</div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2 class="section-title"><span class="num">03</span>주요 프로젝트</h2>
+
+  <!-- KREAM -->
+  <div class="company-block">
+    <div class="company-header">
+      <div class="cname">KREAM · User Product팀</div>
+      <div class="cmeta">2025.06 ~ 재직중</div>
+    </div>
+
+    <details class="project">
+      <summary>
+        <div class="summary-left">
+          <div class="proj-title">[파트너/배송] B2C 배송 기능 고도화</div>
+          <div class="proj-badges"><span class="badge">2025.09 ~ 2025.12</span><span class="badge">6명 · 기여도 100%</span><span class="badge metric">제주/도서산간 주문 1.2%</span></div>
+        </div>
+        <span class="chevron">+</span>
+      </summary>
+      <div class="proj-body">
+        <div class="row"><span class="label">배경</span>타 커머스 대비 부족한 B2C 배송 기능으로 파트너사 페인 포인트 발생. 예약배송이 옵션별로 설정되지 않아 정확한 배송일 안내가 어려웠고, 제주·도서산간 추가 비용을 브랜드가 직접 고객에게 요청해야 하는 불편한 구조였음.</div>
+        <div class="row"><span class="label">주요 역할</span>예약배송 차수 추가 기능과 제주/도서산간 추가 배송비 부과 기능의 정책 설계부터 QA, 운영 공지까지 전체 프로젝트 수행. 정책·어드민·화면 설계, 권역 구분 정책 설계, 주문·결제·배송·클레임·정산 전체 프로세스 QA, API 연동사 공지, 유관부서 운영가이드 전달.</div>
+        <div class="row"><span class="label">성과</span>매월 전체 B2C 주문 중 약 1.2%가 제주/도서산간에서 발생 — 판매자·구매자 사용 경험 개선</div>
+      </div>
+    </details>
+
+    <details class="project">
+      <summary>
+        <div class="summary-left">
+          <div class="proj-title">[카테고리] 교차 탐색 기능 추가</div>
+          <div class="proj-badges"><span class="badge">2026.02 ~ 2026.05</span><span class="badge">8명 · 기여도 100%</span><span class="badge metric">클릭수 +8.9%</span></div>
+        </div>
+        <span class="chevron">+</span>
+      </summary>
+      <div class="proj-body">
+        <div class="row"><span class="label">배경</span>카테고리 페이지가 2depth 단일 페이지로 구현되어 있어 다른 카테고리 탐색 시 뒤로가기로만 이동 가능한 불편함 파악.</div>
+        <div class="row"><span class="label">주요 역할</span>헤더 및 탭을 통한 카테고리 교차 탐색 구조 설계, 앱 버전별 리다이렉트 정책 설계, 카테고리 바로가기 진입점 추가, 운영가이드 작성.</div>
+        <div class="row"><span class="label">성과</span>인당 상품 클릭 수 8.9% 증가</div>
+      </div>
+    </details>
+
+    <details class="project">
+      <summary>
+        <div class="summary-left">
+          <div class="proj-title">[상품상세] SDUI 전환 및 서비스 개편</div>
+          <div class="proj-badges"><span class="badge">2025.08 ~ 2026.01</span><span class="badge">15명 · 기여도 100%</span><span class="badge metric">전환율 유지 + A/B 상시화</span></div>
+        </div>
+        <span class="chevron">+</span>
+      </summary>
+      <div class="proj-body">
+        <div class="row"><span class="label">배경</span>대부분 화면이 Native로 되어 있어 서비스 변경 시 즉시 반영이 어려움. 상품상세를 SDUI(Server-Driven UI) 구조로 전환하여 서비스 변경 및 A/B 테스트를 용이하게 하고, 정보 위치와 강약 조절로 구매 전환을 돕고자 개편.</div>
+        <div class="row"><span class="label">주요 역할</span>C2C·B2C 등 다양한 상품 유형을 고려한 서비스/어드민 정책 설계, 상품정보·가격·리뷰·배송·적립금·시세·추천 세부 정책 설계, 썸네일 내 구매 유도 넛징 팝업 설계, 전체 플로우 점검 및 개편, 배포 후 VoC 트래킹하여 시세 정보 개선.</div>
+        <div class="row"><span class="label">성과</span>상품상세 A/B 테스트 월 1~2회 진행 및 운영 건 즉시 배포 가능, 장바구니·구매 전환율 유지</div>
+      </div>
+    </details>
+
+    <details class="project">
+      <summary>
+        <div class="summary-left">
+          <div class="proj-title">[검색결과] SDUI 전환 및 서비스 개편</div>
+          <div class="proj-badges"><span class="badge">2025.07 ~ 2025.09</span><span class="badge">13명 · 기여도 100%</span><span class="badge metric">필터 사용률 +3.35%</span><span class="badge metric">브랜드 검색 +38.34%</span></div>
+        </div>
+        <span class="chevron">+</span>
+      </summary>
+      <div class="proj-body">
+        <div class="row"><span class="label">배경</span>상품상세와 동일한 이유로 SDUI 구조 전환. 뚜렷한 목적을 가지고 바로 검색하는 KREAM 유저 특성에 맞춰 빠른 상품 탐색이 가능하도록 검색결과 화면 개편.</div>
+        <div class="row"><span class="label">주요 역할</span>서비스/어드민 정책 설계, 연관 검색어 퀵필터화, 필터 우선순위 재정비, 최근 검색어 브랜드 바로가기 구현, 연관 검색어 상품 썸네일 연동, 검색 입력부터 결과까지 전체 플로우 점검 및 개편.</div>
+        <div class="row"><span class="label">성과</span>변경 필요사항 신속 배포 가능, 필터 사용률 약 3.35% 상승, 브랜드 검색 38.34% 상승</div>
+      </div>
+    </details>
+  </div>
+
+  <!-- 무신사 -->
+  <div class="company-block">
+    <div class="company-header">
+      <div class="cname">무신사 · Search&amp;Finding팀</div>
+      <div class="cmeta">2022.05 ~ 2025.06</div>
+    </div>
+
+    <details class="project">
+      <summary>
+        <div class="summary-left">
+          <div class="proj-title">[서비스 전체] 무배당발 서비스 런칭</div>
+          <div class="proj-badges"><span class="badge">2025.01 ~ 2025.05</span><span class="badge">22명 · 기여도 90%</span><span class="badge metric">인지도 +2.3%p</span></div>
+        </div>
+        <span class="chevron">+</span>
+      </summary>
+      <div class="proj-body">
+        <div class="row"><span class="label">배경</span>MFS(Musinsa Fulfillment Service) 성장을 위해 'PLUS 배송'을 '무배당발'로 리뉴얼하고 노출을 강화하여 배송 서비스 인지도를 높이고자 함.</div>
+        <div class="row"><span class="label">주요 역할</span>전략·기획·검증·출시·마케팅까지 전체 프로젝트 리딩. 리브랜딩, '도착보장일' 상품단위 노출, 배송지별 가능 여부 표시, 주문/결제/배송/클레임 내 노출, 상품상세 배송지 변경 기능, 주요 지면 아이콘 강조, 무배당발 인덱스 페이지 신설, PR/온사이트/오프사이트 마케팅 진행.</div>
+        <div class="row"><span class="label">성과</span>리서치 결과 무배당발 인지도 2.3%p 증가</div>
+      </div>
+    </details>
+
+    <details class="project">
+      <summary>
+        <div class="summary-left">
+          <div class="proj-title">[브랜드숍/플래그십] 카테고리 노출 순서 리오더링</div>
+          <div class="proj-badges"><span class="badge">2025.02 ~ 2025.04</span><span class="badge">3명 · 기여도 100%</span><span class="badge metric">클릭율 39.5%→44.4%</span></div>
+        </div>
+        <span class="chevron">+</span>
+      </summary>
+      <div class="proj-body">
+        <div class="row"><span class="label">배경</span>브랜드별 관련도 높은 카테고리를 우선 노출하여 사용자의 카테고리 탐색 효율을 높이고자 함.</div>
+        <div class="row"><span class="label">주요 역할</span>카테고리별 impression 대비 click 스코어링 및 정렬(집계 주기 1시간), 의류 브랜드 한정 적용 기준 수립, 수동 관리를 위한 어드민 화면(부스팅 카테고리 관리) 구축.</div>
+        <div class="row"><span class="label">성과</span>리오더링 적용 브랜드 카테고리 클릭율 39.5%→44.4%(약 5%p 상승), 무신사 스탠다드 뷰티/신발 우선노출 이슈 해소</div>
+      </div>
+    </details>
+
+    <details class="project">
+      <summary>
+        <div class="summary-left">
+          <div class="proj-title">[브랜드숍/플래그십] 구조 개편</div>
+          <div class="proj-badges"><span class="badge">2024.09 ~ 2025.02</span><span class="badge">7명 · 기여도 100%</span><span class="badge metric">상품전환 +2.4%p</span></div>
+        </div>
+        <span class="chevron">+</span>
+      </summary>
+      <div class="proj-body">
+        <div class="row"><span class="label">배경</span>사용자가 브랜드의 상품과 콘텐츠를 다양하게 탐색하여 아이덴티티를 쉽게 알 수 있도록 브랜드숍 홈 신설.</div>
+        <div class="row"><span class="label">주요 역할</span>전략부터 검증·출시까지 전체 리딩. 랭킹·신상·태그 등 다양한 뷰 제안, 룩북·스냅 콘텐츠 노출 강화, 기획전/이벤트 노출 강화, 홈에서 연장 탐색 동선 설계, 출시 전 A/B 테스트로 지표 검증.</div>
+        <div class="row"><span class="label">성과</span>상품전환율 2.4%p 상승, 콘텐츠 전환율 1.5%p 상승</div>
+      </div>
+    </details>
+
+    <details class="project">
+      <summary>
+        <div class="summary-left">
+          <div class="proj-title">[브랜드숍/플래그십] 무신사 2.0 프로젝트</div>
+          <div class="proj-badges"><span class="badge">2023.11 ~ 2024.08</span><span class="badge">7명 · 기여도 100%</span><span class="badge metric">상품전환 +5.3%p</span></div>
+        </div>
+        <span class="chevron">+</span>
+      </summary>
+      <div class="proj-body">
+        <div class="row"><span class="label">배경</span>무신사의 복잡한 사용성 개선과 다양한 사업 확장을 위한 전반적 개편. 브랜드숍/플래그십 담당 PM으로 사용성 개선에 초점.</div>
+        <div class="row"><span class="label">주요 역할</span>프로덕트 오너십을 온전히 가지고 전략부터 출시·리스크 관리까지 리딩. 카테고리 노출 개선, 필터 다양화, 상품목록 접근성 개선, 브랜드 좋아요 버튼 노출 강화, 지면 내 통합 검색 경로 제공.</div>
+        <div class="row"><span class="label">성과</span>상품전환율 5.3%p, 콘텐츠전환율 3%p, 인당 클릭수 1.8회, 필터 사용율 1.6%p 상승 / 플래그십 브랜드 좋아요 10배 이상 상승</div>
+      </div>
+    </details>
+
+    <details class="project">
+      <summary>
+        <div class="summary-left">
+          <div class="proj-title">[서비스 전체] PLUS 배송 서비스 런칭</div>
+          <div class="proj-badges"><span class="badge">2023.02 ~ 2023.05</span><span class="badge">기여도 30%</span><span class="badge metric">VoC 주 200건↓</span></div>
+        </div>
+        <span class="chevron">+</span>
+      </summary>
+      <div class="proj-body">
+        <div class="row"><span class="label">배경</span>사용자 배송 경험 향상을 위한 'PLUS 배송' 서비스 오픈.</div>
+        <div class="row"><span class="label">주요 역할</span>전시 영역 노출 총괄 PM. 'PLUS 배송' 전문관 신설, 상품리스트 필터/라벨 추가, 상품상세 주문 컷오프·도착보장일 노출, 프로젝트 진행 중 비효율 커뮤니케이션 및 QA 영향도 painpoint 해결.</div>
+        <div class="row"><span class="label">성과</span>배송 관련 VoC 주단위 약 200건 감소, 배송 만족도 4%p 상승, 다부서 협업을 통한 커뮤니케이션·프로젝트 관리 역량 증대</div>
+      </div>
+    </details>
+
+    <details class="project">
+      <summary>
+        <div class="summary-left">
+          <div class="proj-title">[전문관] 무신사 뷰티 서비스 확장</div>
+          <div class="proj-badges"><span class="badge">2022.10 ~ 2023.05</span><span class="badge">기여도 80%</span><span class="badge metric">매출 2배↑</span></div>
+        </div>
+        <span class="chevron">+</span>
+      </summary>
+      <div class="proj-body">
+        <div class="row"><span class="label">개요</span>뷰티 카테고리 확장이라는 비즈니스 목표 달성을 위해 뷰티 상품 전환율을 높이고 고객군을 확보하는 과제 수행.</div>
+        <div class="row"><span class="label">주요 역할</span>뷰티 전문관 UI/UX 개선, 패션상품 내 뷰티상품 추천, 홈 내 뷰티판 신설, 오퍼월 '뷰티 브랜드 좋아요 미션', 잼페이스 제휴 마케팅.</div>
+        <div class="row"><span class="label">성과</span>뷰티 상품상세 PV 월평균 2배 이상 확대, 뷰티 브랜드 좋아요 전월 대비 약 80만건 증가, 3개월 미방문 유저 약 36만명 재방문, 뷰티 매출 전년대비 2배 이상 상승</div>
+      </div>
+    </details>
+  </div>
+
+  <!-- 뷰웍스 -->
+  <div class="company-block">
+    <div class="company-header">
+      <div class="cname">뷰웍스 · 사업기획팀 &amp; PMO</div>
+      <div class="cmeta">2021.01 ~ 2022.04</div>
+    </div>
+
+    <details class="project">
+      <summary>
+        <div class="summary-left">
+          <div class="proj-title">의료기기 사업부 중장기 전략안 수립</div>
+          <div class="proj-badges"><span class="badge">2021.02 ~ 2021.12</span><span class="badge">기여도 50%</span><span class="badge metric">5개년 로드맵 도출</span></div>
+        </div>
+        <span class="chevron">+</span>
+      </summary>
+      <div class="proj-body">
+        <div class="row"><span class="label">개요</span>의료기기 사업의 내외부 환경 분석을 통해 5개년 과제 로드맵을 수립하고 부서별 액션 아이템 정의.</div>
+        <div class="row"><span class="label">수행 과제</span>리서치 자료 분석, 내부 매출·영업이익 분석, 개발 부서와 과제 로드맵 도출, 팀장 대상 워크샵 주최.</div>
+        <div class="row"><span class="label">성과</span>2022-2026 의료기기 사업부 중장기 전략안 도출</div>
+      </div>
+    </details>
+
+    <details class="project">
+      <summary>
+        <div class="summary-left">
+          <div class="proj-title">PLC 프로세스 수립 및 개발과제 관리</div>
+          <div class="proj-badges"><span class="badge">2021.05 ~ 2022.04</span><span class="badge">기여도 50%</span><span class="badge metric">준비 시간 1MM 단축</span></div>
+        </div>
+        <span class="chevron">+</span>
+      </summary>
+      <div class="proj-body">
+        <div class="row"><span class="label">개요</span>강화되는 의료기기 인허가 대응 및 개발 프로세스 효율화를 위해 표준화된 개발 프로세스 수립·관리.</div>
+        <div class="row"><span class="label">수행 과제</span>1차 표준 개발 프로세스 마련, 표준 프로세스 기반 과제 관리, 의료기기 인허가 대응.</div>
+        <div class="row"><span class="label">성과</span>인허가 준비 시간 1MM 단축, 규격화된 프로세스·문서 양식으로 개발 문서 퀄리티 상승</div>
+      </div>
+    </details>
+  </div>
+
+  <!-- LF -->
+  <div class="company-block">
+    <div class="company-header">
+      <div class="cname">LF · 숙녀1사업부(Hazzys&amp;Darks)</div>
+      <div class="cmeta">2019.01 ~ 2020.12</div>
+    </div>
+
+    <details class="project">
+      <summary>
+        <div class="summary-left">
+          <div class="proj-title">온라인 전용상품 기획 및 프로모션</div>
+          <div class="proj-badges"><span class="badge">온라인바이어</span><span class="badge metric">판매량 4배↑</span></div>
+        </div>
+        <span class="chevron">+</span>
+      </summary>
+      <div class="proj-body">
+        <div class="row"><span class="label">인생한벌 프로모션</span>19FW에 판매가 부진했던 상품라인의 판매 전략 수립. 제품 생산 단계부터 '인생한벌' 프로모션을 염두에 두고 기획·디자인·생산·입고·촬영 진행. 20FW 판매량이 전년 대비 4배 이상 상승.</div>
+        <div class="row"><span class="label">인생슬랙스 기장 개선</span>스테디셀러 '인생슬랙스'의 판매 성장률 둔화를 파악. 고객 VoC와 반품율 분석 결과 바지 기장 불만을 발견하여 기장을 2가지로 나누어 생산, 추가 매출 및 판매 성장률 상승.</div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="skills">
+  <h2 class="section-title"><span class="num">04</span>스킬 &amp; 툴</h2>
+  <div class="skill-grid">
+    <div>
+      <div class="skill-cat-title">데이터 분석</div>
+      <div class="chip-wrap">
+        <span class="chip">SQL</span><span class="chip">Redash</span><span class="chip">Amplitude</span>
+        <span class="chip">GA4</span><span class="chip">BigQuery</span><span class="chip">Databricks</span>
+      </div>
+    </div>
+    <div>
+      <div class="skill-cat-title">협업 툴</div>
+      <div class="chip-wrap">
+        <span class="chip">Figma</span><span class="chip">JIRA</span><span class="chip">Confluence</span>
+        <span class="chip">Notion</span><span class="chip">Slack</span><span class="chip">Google Sheet</span>
+        <span class="chip">Google Docs</span><span class="chip">Excel</span><span class="chip">PowerPoint</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <h2 class="section-title"><span class="num">05</span>학력</h2>
+  <div class="edu-item">
+    <div>
+      <div class="edu-school">KAIST (서울)</div>
+      <div class="edu-major">정보경영 · 석사</div>
+    </div>
+    <div class="edu-period">2025.09 ~ 재학중</div>
+  </div>
+  <div class="edu-item">
+    <div>
+      <div class="edu-school">서울대학교</div>
+      <div class="edu-major">의류학과 · 경영학과(부전공) · 학사</div>
+    </div>
+    <div class="edu-period">2014.03 ~ 2019.02</div>
+  </div>
+</section>
+
+<section id="other">
+  <h2 class="section-title"><span class="num">06</span>기타 활동</h2>
+
+  <div class="other-item">
+    <div class="other-title">CareerPT — AI 커리어 코칭 서비스</div>
+    <div class="other-desc">대학원 팀프로젝트로 AI 커리어 코칭 서비스 'CareerPT'를 직접 구현 (2026.04 ~ 2026.06)</div>
+    <a class="other-link" href="https://ai-team3.vercel.app/" target="_blank" rel="noopener">ai-team3.vercel.app ↗</a>
+  </div>
+
+  <div class="other-item">
+    <div class="other-title">브런치 운영</div>
+    <div class="other-desc">PM 스터디, 업무, 대학원에서 배운 내용을 기록하고자 브런치 운영 중. 해당 채널을 통해 멘토링, 모교 강연 등의 경험 (2023.03 ~ 진행중)</div>
+    <a class="other-link" href="https://brunch.co.kr/@mingsunny" target="_blank" rel="noopener">brunch.co.kr/@mingsunny ↗</a>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="fname">김민선 · Product Manager</div>
+  <div style="font-size:13.5px; color:var(--gray-500);">언제든 편하게 연락 주세요.</div>
+  <div class="flinks">
+    <a href="mailto:alstjsol8292@gmail.com">alstjsol8292@gmail.com</a>
+    <a href="https://brunch.co.kr/@mingsunny" target="_blank" rel="noopener">브런치</a>
+    <a href="https://ai-team3.vercel.app/" target="_blank" rel="noopener">CareerPT</a>
+  </div>
+  <div class="fcopy">© 2026 Minsun Kim</div>
+</footer>
+
+<script>
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+</script>
+
+</body>
+</html>
